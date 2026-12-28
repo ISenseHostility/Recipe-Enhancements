@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx",
+    " y ",
+    "yzy"
+  ],
+  "key": {
+    "x": "minecraft:stick",
+    "y": "minecraft:gold_ingot",
+    "z": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "minecraft:bell"
+  }
+}

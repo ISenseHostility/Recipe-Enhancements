@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recipe Enhancements: badge</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  /* Rendered at twice the size it is shown at (height 80, shown at 40). */
+  #art { height: 80px; }
+  .content { position: absolute; left: 0; top: 0; height: 80px; display: flex; align-items: center; padding: 0 28px 0 84px; }
+  .glyph { position: absolute; left: 12px; top: 12px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+  .glyph svg { width: 34px; height: 34px; fill: #fff; filter: drop-shadow(0 3px 0 rgba(11, 17, 28, .55)); }
+  .text { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; margin-top: 2px; }
+  .caption { font: 700 15px/1 'Silkscreen', monospace; letter-spacing: 2px; color: #8fd0f5; }
+  .name {
+    font: 48px/0.8 'Jersey 10', sans-serif; color: var(--chalk);
+    text-shadow: 0 4px 0 var(--ink);
+  }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="content">
+    <div class="glyph"></div>
+    <div class="text"><span class="caption"></span><span class="name"></span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, draw, bevel, mask, sprite, frame, scaled, shade, ready, param } = PX;
+  const SCALE = 4, H = 20;
+
+  // Brand glyphs from Simple Icons (CC0).
+  const ICONS = {
+    curseforge: 'M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z',
+    github: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+  };
+
+  const PLATFORMS = {
+    curseforge: { caption: 'Download on', name: 'CurseForge', tile: '#f16436' },
+    github: { caption: 'Source on', name: 'GitHub', tile: '#3a3f4b' },
+  };
+  const LOADERS = {
+    fabric: { name: 'Fabric', tile: '#b9a98a' },
+    forge: { name: 'Forge', tile: '#4f6f96' },
+    neoforge: { name: 'NeoForge', tile: '#d7742f' },
+  };
+
+  const kind = param('kind', 'platform');
+  let caption, name, tile, glyph = null, pixelGlyph = null;
+  if (kind === 'platform') {
+    const p = PLATFORMS[param('platform', 'curseforge')];
+    ({ caption, name, tile } = p);
+    glyph = ICONS[param('platform', 'curseforge')];
+  } else if (kind === 'loader') {
+    const l = LOADERS[param('loader', 'fabric')];
+    caption = 'Runs on'; name = l.name; tile = l.tile;
+    // A white tick.
+    pixelGlyph = mask(['......##', '.....##.', '##..##..', '.####...', '..##....'], { fill: C.chalk, light: C.white, dark: C.chalkDim, outline: C.ink });
+  } else if (kind === 'minecraft') {
+    caption = 'Minecraft LTS'; name = param('versions', '1.21.1'); tile = '#5f9634';
+    // A tiny grass block.
+    pixelGlyph = sprite([
+      'oooooooooo',
+      'oGgGGgGGgo',
+      'ogGgGGgGGo',
+      'oDgDdGDdDo',
+      'odDdDdDdDo',
+      'oDdDdDDdDo',
+      'odDdDdDdDo',
+      'oDdDDdDdDo',
+      'oooooooooo',
+    ], { o: C.ink, G: '#8ccf4d', g: '#6fae3a', D: '#9b6a43', d: '#7a5033' });
+  } else if (kind === 'license') {
+    // A page with a tick on it.
+    caption = 'License'; name = param('name', 'MIT'); tile = C.b6;
+    pixelGlyph = sprite([
+      'ooooooo..',
+      'owwwwwoo.',
+      'owkkwwwwo',
+      'owwwwwwwo',
+      'owkkkkkwo',
+      'owwwwwwwo',
+      'owkkkgggo',
+      'owwwwgggo',
+      'owwwwgwgo',
+      'ooooooooo',
+    ], { o: C.ink, w: C.chalk, k: C.chalkDark, g: C.gold });
+  } else {
+    // Requires: something to plug in.
+    caption = 'Requires'; name = param('name', 'Fabric API'); tile = C.gold;
+    pixelGlyph = PX.S.plus(6, 2, { fill: C.chalk, light: C.white, dark: C.chalkDim });
+  }
+
+  document.querySelector('.caption').textContent = caption;
+  document.querySelector('.name').textContent = name;
+  if (glyph) document.querySelector('.glyph').innerHTML = `<svg viewBox="0 0 24 24"><path d="${glyph}"/></svg>`;
+
+  document.fonts.ready.then(() => {
+    const W = Math.ceil(document.querySelector('.content').offsetWidth / SCALE);
+    document.getElementById('art').style.width = W * SCALE + 'px';
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.b5, C.b4, C.b3, C.b2]);
+    frame(c, W, H, 2, C.ink, null);
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.b7); px(c, x, H - 2, C.b1); }
+
+    // The coloured tile behind the glyph.
+    const t = bevel(12, 12, (x, y) => !((x === 0 || x === 11) && (y === 0 || y === 11)), { fill: tile, light: shade(tile, 1.25), dark: shade(tile, 0.7), outline: C.ink });
+    draw(c, t, 3, 3);
+    if (pixelGlyph) draw(c, pixelGlyph, 3 + Math.floor((14 - pixelGlyph.w) / 2), 3 + Math.floor((14 - pixelGlyph.h) / 2));
+
+    frame(c, W, H, 2, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "xxx",
+    "zyy",
+    "xxx"
+  ],
+  "key": {
+    "x": "#recipe_enhancements:stones",
+    "y": "minecraft:redstone",
+    "z": "minecraft:quartz"
+  },
+  "result": {
+    "id": "minecraft:observer"
+  }
+}

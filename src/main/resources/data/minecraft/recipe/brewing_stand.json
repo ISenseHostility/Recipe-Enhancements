@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "###"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "#": "#recipe_enhancements:stones"
+  },
+  "result": {
+    "id": "minecraft:brewing_stand"
+  }
+}

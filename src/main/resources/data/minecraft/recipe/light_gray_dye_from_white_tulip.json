@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "white_dye",
+  "ingredients": ["minecraft:white_tulip"],
+  "result": {
+    "id": "minecraft:white_dye"
+  }
+}

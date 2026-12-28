@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "# #",
+    " # "
+  ],
+  "key": {
+    "#": "#recipe_enhancements:glass"
+  },
+  "result": {
+    "id": "minecraft:glass_bottle",
+    "count": 3
+  }
+}

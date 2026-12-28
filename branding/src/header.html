@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recipe Enhancements: section header</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 160px; }
+  .title { position: absolute; left: 200px; top: 26px; }
+  .wordmark { font-size: 100px; --o: 6px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back"></span>
+      <span class="front"><i class="chalk"></i></span>
+    </div>
+  </div>
+</div>
+<script>
+  const { C, STONES, canvas, px, vGradient, glow, dither, draw, compose, S, frame, scaled, rng, stoneBlock, ready, param } = PX;
+  const W = 200, H = 20, SCALE = 8;
+  const title = param('title', 'Section');
+  document.querySelector('.back').textContent = title;
+  document.querySelector('.front i').textContent = title;
+
+  document.fonts.ready.then(() => {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.b4, C.b3, C.b2]);
+    const inside = frame(c, W, H, 3, C.ink, null);
+
+    // Blueprint grid, then the bevel: light from above, shadow at the bottom.
+    for (let y = 2; y < H - 2; y++) for (let x = 1; x < W - 1; x++) if (x % 8 === 4 || y === 10) px(c, x, y, y < 8 ? C.b5 : C.b4);
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.b6); px(c, x, H - 2, C.b1); }
+
+    // A wall of every kind of stone slides in from the right.
+    const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
+    const rand = rng(title.length * 13 + 7);
+    const kinds = Object.keys(STONES);
+    const n = 7, wall = new Map();
+    let last = [];
+    for (let row = 0; row < 2; row++) {
+      const now = [];
+      for (let col = 0; col * n < W; col++) {
+        let k;
+        do { k = kinds[Math.floor(rand() * kinds.length)]; } while (k === now[col - 1] || k === last[col] || k === last[col - 1]);
+        now[col] = k;
+        const spr = stoneBlock(k, n);
+        // Running bond: the second course is shifted by half a block.
+        const x0 = W - 2 - (col + 1) * n + (row ? 3 : 0);
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) wall.set((x0 + x) + ',' + (3 + row * n + y), spr.data[y][x]);
+      }
+      last = now;
+    }
+    for (let y = 3; y < H - 3; y++) {
+      for (let x = titleEnd; x < W - 2; x++) {
+        const t = Math.min(1, (x - titleEnd) / 36);
+        const col = wall.get(x + ',' + y);
+        if (!col || !inside(x, y) || !dither(x, y, t, false, true)) continue;
+        px(c, x, y, col);
+      }
+    }
+    for (let x = titleEnd; x < W - 2; x++) {
+      const t = Math.min(1, (x - titleEnd) / 36);
+      if (dither(x, 2, t, false, true)) px(c, x, 2, C.ink);
+      if (dither(x, H - 3, t, false, true)) px(c, x, H - 3, C.ink);
+    }
+    // A furnace set into the wall near the end.
+    draw(c, S.furnace('cobblestone'), W - 26, 2);
+
+    // Section icon on the left.
+    const icons = {
+      blueprint: () => S.blueprint(),
+      star: () => S.star(),
+      table: () => S.craftingTable(),
+      shield: () => S.shield(),
+      puzzle: () => S.puzzle(),
+      question: () => S.question(),
+      hammer: () => S.hammer(),
+      bubble: () => S.bubble(),
+      arrow: () => {
+        const a = S.arrow(), t = S.tray();
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+      },
+    };
+    const spr = icons[param('icon', 'star')]();
+    const box = { x: 3, y: 1, w: 18, h: 18 };
+    glow(c, box.x + box.w / 2, box.y + box.h / 2, 11, [C.b4, C.b5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
+    draw(c, spr, box.x + Math.floor((box.w - spr.w) / 2), box.y + Math.floor((box.h - spr.h) / 2));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  });
+</script>
+</body>
+</html>

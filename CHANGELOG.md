@@ -1,0 +1,19 @@
+# Changelog
+
+## 2.0.0
+
+The mod is back, on current Minecraft versions and on every big loader.
+
+**New**
+
+- Fabric, Forge and NeoForge builds for Minecraft 1.20.1, 1.21.1 and 26.x (26.1 and up). All three are long-term support (LTS) versions.
+- The better stairs, wood and log recipes now also cover mangrove, cherry, pale oak (26.x) and poplar (26.3 and up), plus bamboo stairs.
+- "Any stone will do" now includes deepslate, tuff, calcite, dripstone, smooth basalt and mossy cobblestone, along with stones from other mods that use the shared stone tags.
+- Copper horse armor can be crafted on 26.x.
+- Datapacks and modpacks can change what counts as stone or glass with the item tags `#recipe_enhancements:stones` and `#recipe_enhancements:glass`.
+
+**Changed**
+
+- The mod only has to be installed on the server (and in singleplayer). On multiplayer servers, players don't need it.
+- The license is now MIT.
+- New logo and artwork.

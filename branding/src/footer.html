@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recipe Enhancements: footer</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 208px; }
+  .center { position: absolute; left: 0; width: 1600px; top: 30px; text-align: center; }
+  .wordmark { font-size: 96px; --o: 6px; }
+  .sub {
+    position: absolute; left: 0; width: 1600px; top: 130px; text-align: center;
+    font: 500 28px/1 'Pixelify Sans', sans-serif; color: var(--chalk-dim);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink);
+  }
+  .sub b { color: #7fdcff; font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="center"><div class="wordmark">
+      <span class="back">Happy crafting</span>
+      <span class="front"><i class="chalk">Happy</i> <i class="cyan">crafting</i></span>
+    </div></div>
+    <div class="sub">Psst: <b>zombie head</b> + dye = player head.</div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, draw, S, frame, scaled, shade, boards, ready } = PX;
+  const W = 200, H = 26, SCALE = 8, FLOOR = 22;
+  const art = canvas(W, H);
+  const c = art.getContext('2d', { willReadFrequently: true });
+  vGradient(c, 0, 0, W, H, [C.b1, C.b2, C.b3, C.b4]);
+  const inside = frame(c, W, H, 3, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+  const wall = (x, y) => inner(x, y) && y < FLOOR;
+  glow(c, 184, 17, 22, [C.b3, '#2b3f59', '#4a4350', '#744b3c'], wall, 0.8);
+  const d = c.getImageData(0, 0, W, H).data;
+  const at = (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
+  for (let y = 0; y < FLOOR; y++) for (let x = 0; x < W; x++) if (wall(x, y) && (x % 8 === 4 || y % 8 === 2)) px(c, x, y, shade(at(x, y), 1.16));
+  boards(c, 0, FLOOR, W, H - FLOOR, inner, (x) => Math.abs(x - 184) < 18);
+
+  // A zombie head, a few pots of dye, and what comes out of it.
+  draw(c, S.zombie(), 4, FLOOR - 11);
+  draw(c, S.dye('#7d4a26'), 18, FLOOR - 6);
+  draw(c, S.dye('#4a5fd0'), 27, FLOOR - 6);
+  draw(c, S.dye('#f08a2c'), 36, FLOOR - 6);
+  draw(c, S.playerHead(), 46, FLOOR - 11);
+
+  // The workbench and the furnace on the right.
+  draw(c, S.craftingTable(), 154, FLOOR - 15);
+  draw(c, S.furnace('granite'), 176, FLOOR - 15);
+  [[183, 4, C.flameHot], [187, 2, C.flame]].forEach(([x, y, col]) => px(c, x, y, col));
+
+  frame(c, W, H, 3, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

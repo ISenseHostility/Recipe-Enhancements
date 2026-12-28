@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": "minecraft:soul_sand"
+  },
+  "result": {
+    "id": "minecraft:soul_soil"
+  }
+}

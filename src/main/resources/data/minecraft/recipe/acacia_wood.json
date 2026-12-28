@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "minecraft:acacia_log"
+  },
+  "result": {
+    "id": "minecraft:acacia_wood",
+    "count": 4
+  }
+}

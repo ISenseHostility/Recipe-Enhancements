@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x x",
+    "xxx",
+    "x x"
+  ],
+  "key": {
+    "x": "#minecraft:leaves"
+  },
+  "result": {
+    "id": "minecraft:vine",
+    "count": 3
+  }
+}

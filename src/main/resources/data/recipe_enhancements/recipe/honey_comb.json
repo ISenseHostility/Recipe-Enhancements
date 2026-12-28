@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:honeycomb_block"
+  },
+  "result": {
+    "id": "minecraft:honeycomb",
+    "count": 4
+  }
+}

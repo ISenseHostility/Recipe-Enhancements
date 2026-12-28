@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recipe Enhancements: banner</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 512px; }
+  .title { position: absolute; left: 632px; top: 26px; }
+  .wordmark { font-size: 136px; --o: 8px; }
+  .wordmark i.cyan { display: block; margin-top: -30px; }
+  .wordmark .back i.cyan { background: none; font-style: normal; }
+  .tagline {
+    position: absolute; left: 640px; top: 270px;
+    font: 500 34px/1.25 'Pixelify Sans', sans-serif;
+    color: var(--chalk);
+    text-shadow: 0 4px 0 var(--ink), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 -4px 0 var(--ink), 4px 4px 0 var(--ink), -4px 4px 0 var(--ink);
+  }
+  .tagline b { color: #7fdcff; font-weight: 500; }
+  .chips { position: absolute; left: 640px; top: 374px; display: flex; gap: 16px; }
+  .chip { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back">Recipe<i class="cyan">Enhancements</i></span>
+      <span class="front"><i class="chalk">Recipe</i><i class="cyan">Enhancements</i></span>
+    </div>
+    <div class="tagline">A furnace made of granite? Of course!<br><b>The recipes vanilla should have had.</b></div>
+    <div class="chips"><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">NeoForge</span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, rect, vGradient, glow, draw, outline, S, frame, scaled, shade, grid, boards, slot, stoneBlock, sprite, ready } = PX;
+  const W = 200, H = 64, SCALE = 8, FLOOR = 55;
+  const art = canvas(W, H);
+  const c = art.getContext('2d', { willReadFrequently: true });
+
+  // The wall: one big blueprint, darker towards the ceiling.
+  vGradient(c, 0, 0, W, H, [C.b1, C.b2, C.b2, C.b3, C.b3, C.b4]);
+  const inside = frame(c, W, H, 4, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+  const wall = (x, y) => inner(x, y) && y < FLOOR;
+  const read = () => {
+    const d = c.getImageData(0, 0, W, H).data;
+    return (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
+  };
+  const fire = { x: 184, y: 49 }, lamp = { x: 164, y: 15 };
+  glow(c, fire.x, fire.y, 30, [C.b3, '#2b3f59', '#4a4350', '#744b3c', '#9a5a34'], wall, 0.9);
+  glow(c, lamp.x, lamp.y, 15, [C.b3, '#33465c', '#5a4d4a'], wall);
+  let at = read();
+  for (let y = 0; y < FLOOR; y++) for (let x = 0; x < W; x++) {
+    if (wall(x, y) && (x % 8 === 4 || y % 8 === 2)) px(c, x, y, shade(at(x, y), x % 32 === 4 || y % 32 === 2 ? 1.32 : 1.16));
+  }
+
+  // A chalk sketch: stairs, with their measurements.
+  const chalk = (rows, x0, y0, col = '#5f8db5') => rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.' && wall(x0 + i, y0 + j)) px(c, x0 + i, y0 + j, col); }));
+  chalk([
+    '#####..........',
+    '#...#..........',
+    '#...#..........',
+    '#...#####......',
+    '#.......#......',
+    '#.......#......',
+    '#.......#####..',
+    '#...........#..',
+    '#...........#..',
+    '#############..',
+    '...............',
+    '#...........#..',
+    '#############..',
+    '#...........#..',
+  ], 178, 9);
+
+  // The recipe, pinned to the wall: eight different stones around an empty slot.
+  const paper = { x: 5, y: 5, w: 68, h: 39 };
+  at = read();
+  for (let y = paper.y + 2; y < paper.y + paper.h + 2; y++) for (let x = paper.x + 2; x < paper.x + paper.w + 2; x++) px(c, x, y, shade(at(x, y), 0.55));
+  rect(c, paper.x, paper.y, paper.w, paper.h, C.ink);
+  rect(c, paper.x + 1, paper.y + 1, paper.w - 2, paper.h - 2, C.chalkDim);
+  rect(c, paper.x + 1, paper.y + 1, paper.w - 2, 1, C.white);
+  rect(c, paper.x + 2, paper.y + 2, paper.w - 4, paper.h - 4, C.b4);
+  grid(c, paper.x + 2, paper.y + 2, paper.w - 4, paper.h - 4, 4, C.b5, C.b5);
+  const kinds = ['granite', 'cobblestone', 'deepslate', 'calcite', null, 'andesite', 'blackstone', 'diorite', 'tuff'];
+  kinds.forEach((kind, i) => {
+    const x = paper.x + 4 + (i % 3) * 11, y = paper.y + 4 + Math.floor(i / 3) * 11 - 1;
+    slot(c, x, y, 10, { bg: C.b1, dark: C.b0, light: C.b7 });
+    if (kind) draw(c, stoneBlock(kind, 8), x + 1, y + 1);
+  });
+  draw(c, S.next(), paper.x + 37, paper.y + 15);
+  slot(c, paper.x + 48, paper.y + 11, 18 - 1, { bg: C.b1, dark: C.b0, light: C.b7 });
+  draw(c, S.furnace('cobblestone'), paper.x + 48, paper.y + 11);
+  // Pins in the corners.
+  [[paper.x + 1, paper.y + 1], [paper.x + paper.w - 3, paper.y + 1]].forEach(([x, y]) => { rect(c, x, y, 2, 2, C.ember); px(c, x, y, '#ff8d6b'); });
+
+  // Workshop floor, warm near the furnace.
+  boards(c, 0, FLOOR, W, H - FLOOR, inner, (x) => Math.abs(x - fire.x) < 24);
+
+  // Spare stones on the floor, a workbench, and the furnace doing its job.
+  [['granite', 5], ['bricks', 15], ['basalt', 25], ['dripstone', 38], ['calcite', 48], ['smooth', 63]]
+    .forEach(([kind, x]) => draw(c, outline(stoneBlock(kind, 8)), x, FLOOR - 9));
+  draw(c, S.craftingTable(), 154, FLOOR - 15);
+  draw(c, S.furnace('granite'), 176, FLOOR - 15);
+  draw(c, S.lantern(8), 160, 1);
+  [[181, 34, C.flameHot], [187, 31, C.flame], [184, 27, C.flameHot], [189, 36, C.ember]].forEach(([x, y, col]) => px(c, x, y, col));
+
+  // A few sparkles.
+  [[146, 8], [192, 31]].forEach(([x, y]) => draw(c, S.sparkle(), x, y));
+
+  frame(c, W, H, 4, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

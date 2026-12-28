@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:gravel", "minecraft:gravel", "minecraft:gravel"],
+  "result": {
+    "id": "minecraft:flint"
+  }
+}

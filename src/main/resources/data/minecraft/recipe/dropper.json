@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "# #",
+    "#R#"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "#": "#recipe_enhancements:stones"
+  },
+  "result": {
+    "id": "minecraft:dropper"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "QQQ",
+    "WWW"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "G": "#recipe_enhancements:glass",
+    "W": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "minecraft:daylight_detector"
+  }
+}

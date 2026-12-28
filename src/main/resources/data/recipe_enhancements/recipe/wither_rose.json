@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": "minecraft:poppy",
+    "y": "minecraft:wither_skeleton_skull"
+  },
+  "result": {
+    "id": "minecraft:wither_rose",
+    "count": 8
+  }
+}
