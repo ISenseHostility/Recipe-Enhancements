@@ -179,7 +179,16 @@ The mod is made of data files only, so there's no code in it. The recipes and ta
 | [`versions/`](versions) | One folder per Minecraft target: version ranges, loaders and pack format |
 | [`loaders/`](loaders) | The metadata file of each loader |
 | [`buildSrc/`](buildSrc) | The task that converts the recipes for older versions |
+| [`test/`](test) | The server test, see below |
 | [`branding/`](branding) | Logo, banners, headers and badges, rendered from code |
+
+**Testing:** after a build, this starts a real server for every Minecraft version and loader and makes every recipe on it. It also checks that no recipe gets in the way of a vanilla one.
+
+```bash
+python3 test/servertest.py --accept-eula
+```
+
+It needs Python 3.9 or newer, Java 17, 21 and 25, and about 5 GB of disk space. With `--accept-eula` you accept the [Minecraft EULA](https://aka.ms/MinecraftEULA) for these servers. Add `--mc 26.4.1` or `--loader fabric` to test only a part.
 
 **Releasing:** set the new `version` in `gradle.properties`, describe it at the top of [`CHANGELOG.md`](CHANGELOG.md), and run the [`publish-curseforge`](.github/workflows/publish-curseforge.yml) workflow from the Actions tab. It builds the jars and uploads them to CurseForge, and needs a repository secret named `CURSEFORGE_TOKEN` with a [CurseForge API token](https://legacy.curseforge.com/account/api-tokens). Its dry run shows what it would upload.
 
