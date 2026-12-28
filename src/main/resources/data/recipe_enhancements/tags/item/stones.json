@@ -13,12 +13,16 @@
     "minecraft:smooth_stone",
     "minecraft:stone_bricks",
     "minecraft:chiseled_stone_bricks",
+    "minecraft:mossy_stone_bricks",
+    "minecraft:cracked_stone_bricks",
     "minecraft:polished_andesite",
     "minecraft:polished_granite",
     "minecraft:polished_diorite",
     "minecraft:polished_basalt",
     "minecraft:polished_blackstone",
     "minecraft:polished_blackstone_bricks",
+    "minecraft:chiseled_polished_blackstone",
+    "minecraft:cracked_polished_blackstone_bricks",
     "minecraft:smooth_basalt",
     "minecraft:deepslate",
     "minecraft:cobbled_deepslate",
@@ -26,6 +30,8 @@
     "minecraft:deepslate_bricks",
     "minecraft:deepslate_tiles",
     "minecraft:chiseled_deepslate",
+    "minecraft:cracked_deepslate_bricks",
+    "minecraft:cracked_deepslate_tiles",
     "minecraft:tuff",
     "minecraft:calcite",
     "minecraft:dripstone_block",
@@ -51,6 +57,42 @@
     },
     {
       "id": "minecraft:polished_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "minecraft:calcite_pillar",
+      "required": false
+    },
+    {
+      "id": "minecraft:cinnabar",
+      "required": false
+    },
+    {
+      "id": "minecraft:polished_cinnabar",
+      "required": false
+    },
+    {
+      "id": "minecraft:cinnabar_bricks",
+      "required": false
+    },
+    {
+      "id": "minecraft:chiseled_cinnabar",
+      "required": false
+    },
+    {
+      "id": "minecraft:sulfur",
+      "required": false
+    },
+    {
+      "id": "minecraft:polished_sulfur",
+      "required": false
+    },
+    {
+      "id": "minecraft:sulfur_bricks",
+      "required": false
+    },
+    {
+      "id": "minecraft:chiseled_sulfur",
       "required": false
     },
     {
