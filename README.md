@@ -50,7 +50,7 @@ The mod has 139 recipes on 1.20.1 and 1.21.1 and around 150 on 26.x. A recipe vi
 | Recipe | What changes |
 | --- | --- |
 | Furnace, brewing stand, dispenser, dropper, observer, piston, lever | Any stone instead of just cobblestone |
-| Stone sword, pickaxe, axe, shovel and hoe | Any stone |
+| Stone sword, pickaxe, axe, shovel and hoe (and spear on 26.x) | Any stone |
 | Glass bottle, beacon, daylight detector, end crystal | Any glass, stained and tinted included |
 | Wooden stairs (every wood) | 6 stairs instead of 4 |
 | Wood, hyphae and their stripped versions (every wood) | 4 instead of 3 |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.1
+
+**Changed**
+
+- Stone spears can be made from any stone on 26.x, just like the other stone tools.
+- "Any stone will do" now includes more stones:
+  - Mossy and cracked stone bricks, cracked deepslate bricks and tiles, chiseled polished blackstone and cracked polished blackstone bricks.
+  - Cinnabar and sulfur, along with their polished, brick and chiseled versions (26.2 and up).
+  - Calcite pillars (26.4 and up).
+
 ## 2.0.0
 
 The mod is back, on current Minecraft versions and on every big loader.
