@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "#X#",
+    "#R#"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "#": "#recipe_enhancements:stones",
+    "X": "minecraft:bow"
+  },
+  "result": {
+    "id": "minecraft:dispenser"
+  }
+}

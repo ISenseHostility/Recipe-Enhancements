@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recipe Enhancements: sprite sheet</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1200px; padding: 20px; background: #174067; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+  figure { font: 14px 'Silkscreen', monospace; color: #eaf4ff; text-align: center; }
+  figure canvas { margin: 0 auto 6px; }
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  // Every sprite at 6x, for checking them side by side. Not published.
+  const { S, STONES, GOLD, spriteCanvas, stoneBlock, planksBlock, glassBlock, metalBlock, ready } = PX;
+  const add = (name, spr) => {
+    const f = document.createElement('figure');
+    f.append(spriteCanvas(spr, 6), name);
+    document.getElementById('art').append(f);
+  };
+  for (const [name, make] of Object.entries(S)) add(name, name === 'dye' ? make('#4a5fd0') : make());
+  add('gold armor', S.horseArmor(GOLD));
+  add('gold ingot', S.ingot(GOLD));
+  add('granite furnace', S.furnace('granite'));
+  add('planks', planksBlock());
+  add('glass', glassBlock('#d9667f'));
+  add('iron block', metalBlock(PX.IRON));
+  for (const kind of Object.keys(STONES)) add(kind, stoneBlock(kind, 10));
+  ready();
+</script>
+</body>
+</html>

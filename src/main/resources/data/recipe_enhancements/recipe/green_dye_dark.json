@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:lime_dye", "minecraft:black_dye"],
+  "result": {
+    "id": "minecraft:green_dye",
+    "count": 2
+  }
+}

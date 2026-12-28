@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:skeleton_skull"
+  },
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 9
+  }
+}

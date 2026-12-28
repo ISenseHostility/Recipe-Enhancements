@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx",
+    "yzy",
+    "qqq"
+  ],
+  "key": {
+    "x": "minecraft:brown_dye",
+    "y": "minecraft:blue_dye",
+    "z": "minecraft:zombie_head",
+    "q": "minecraft:orange_dye"
+  },
+  "result": {
+    "id": "minecraft:player_head"
+  }
+}

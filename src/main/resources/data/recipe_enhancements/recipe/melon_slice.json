@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:melon"
+  },
+  "result": {
+    "id": "minecraft:melon_slice",
+    "count": 9
+  }
+}

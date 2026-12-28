@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": "minecraft:dead_brain_coral"
+  },
+  "result": {
+    "id": "minecraft:dead_brain_coral_block"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "pack": {
+    "description": "Recipe Enhancements",
+    "min_format": 84,
+    "max_format": 999
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "from_26.3",
+        "min_format": 121,
+        "max_format": 999
+      }
+    ]
+  }
+}

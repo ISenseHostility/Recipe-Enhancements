@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "#minecraft:wool"
+  },
+  "result": {
+    "id": "minecraft:string",
+    "count": 4
+  }
+}

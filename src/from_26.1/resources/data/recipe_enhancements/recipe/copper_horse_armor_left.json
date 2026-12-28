@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x  ",
+    "xyx",
+    "x x"
+  ],
+  "key": {
+    "x": "minecraft:copper_ingot",
+    "y": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "minecraft:copper_horse_armor"
+  }
+}

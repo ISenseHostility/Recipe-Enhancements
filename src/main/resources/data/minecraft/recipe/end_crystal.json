@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GEG",
+    "GTG"
+  ],
+  "key": {
+    "T": "minecraft:ghast_tear",
+    "E": "minecraft:ender_eye",
+    "G": "#recipe_enhancements:glass"
+  },
+  "result": {
+    "id": "minecraft:end_crystal"
+  }
+}

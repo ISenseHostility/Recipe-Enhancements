@@ -1,0 +1,101 @@
+name: publish-curseforge
+# Builds the jars and uploads them to CurseForge: Actions > publish-curseforge > Run workflow.
+#
+# Needs a repository secret named CURSEFORGE_TOKEN with an API token from
+# https://legacy.curseforge.com/account/api-tokens
+#
+# The version comes from gradle.properties and the changelog from the newest section of CHANGELOG.md.
+# Every run uploads new files, so after a run that failed halfway, pick only what's still missing.
+on:
+  workflow_dispatch:
+    inputs:
+      minecraft:
+        description: 'Minecraft version'
+        required: true
+        type: choice
+        options: ['all', '26.x', '1.21.1', '1.20.1']
+        default: 'all'
+      fabric:
+        description: 'Fabric'
+        type: boolean
+        default: true
+      forge:
+        description: 'Forge (its 1.20.1 file is for NeoForge, too)'
+        type: boolean
+        default: true
+      neoforge:
+        description: 'NeoForge'
+        type: boolean
+        default: true
+      release_type:
+        description: 'Release type'
+        required: true
+        type: choice
+        options: ['release', 'beta', 'alpha']
+        default: 'release'
+      dry_run:
+        description: 'Dry run: show what would be uploaded, without uploading it'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: publish-curseforge
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the inputs and the token
+        id: pick
+        env:
+          MINECRAFT: ${{ inputs.minecraft }}
+          FABRIC: ${{ inputs.fabric }}
+          FORGE: ${{ inputs.forge }}
+          NEOFORGE: ${{ inputs.neoforge }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          if [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "::error::Add a repository secret named CURSEFORGE_TOKEN first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          loaders=()
+          if [ "$FABRIC" = true ]; then loaders+=(fabric); fi
+          if [ "$FORGE" = true ]; then loaders+=(forge); fi
+          if [ "$NEOFORGE" = true ]; then loaders+=(neoforge); fi
+          if [ ${#loaders[@]} -eq 0 ]; then
+            echo "::error::Pick at least one loader."
+            exit 1
+          fi
+          if [ "$MINECRAFT" = all ]; then MINECRAFT=; fi
+          echo "loaders=$(IFS=,; echo "${loaders[*]}")" >> "$GITHUB_OUTPUT"
+          echo "targets=$MINECRAFT" >> "$GITHUB_OUTPUT"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v3
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: 25
+          distribution: temurin
+          cache: 'gradle'
+      - name: Build
+        run: ./gradlew build
+      - name: Keep the jars with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: build/libs/*.jar
+          if-no-files-found: error
+      - name: Publish to CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          TARGETS: ${{ steps.pick.outputs.targets }}
+          LOADERS: ${{ steps.pick.outputs.loaders }}
+          RELEASE_TYPE: ${{ inputs.release_type }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: >
+          ./gradlew curseforge --info
+          "-Ptargets=$TARGETS" "-Ploaders=$LOADERS" "-PreleaseType=$RELEASE_TYPE" "-PdryRun=$DRY_RUN"

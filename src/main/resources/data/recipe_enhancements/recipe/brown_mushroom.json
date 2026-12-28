@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:brown_mushroom_block"
+  },
+  "result": {
+    "id": "minecraft:brown_mushroom",
+    "count": 4
+  }
+}

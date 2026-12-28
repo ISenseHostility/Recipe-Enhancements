@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": "minecraft:red_mushroom"
+  },
+  "result": {
+    "id": "minecraft:red_mushroom_block"
+  }
+}

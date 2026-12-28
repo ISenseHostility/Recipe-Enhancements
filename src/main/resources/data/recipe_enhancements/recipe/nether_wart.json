@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:nether_wart_block"
+  },
+  "result": {
+    "id": "minecraft:nether_wart",
+    "count": 9
+  }
+}

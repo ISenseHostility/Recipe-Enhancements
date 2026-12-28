@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": "minecraft:stripped_crimson_hyphae"
+  },
+  "result": {
+    "id": "minecraft:stripped_crimson_stem",
+    "count": 4
+  }
+}
