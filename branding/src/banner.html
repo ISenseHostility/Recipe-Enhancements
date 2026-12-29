@@ -34,11 +34,12 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, rect, vGradient, glow, draw, outline, S, frame, scaled, shade, grid, boards, slot, stoneBlock, sprite, ready } = PX;
+  const {
+    C, SWAP, px, rect, vGradient, glow, draw, outline, S, frame, shade, grid, boards, slot, stoneBlock,
+    sway, during, flicker, glint, sparks, twinkle, show,
+  } = PX;
   const W = 200, H = 64, SCALE = 8, FLOOR = 55;
-  const art = canvas(W, H);
-  const c = art.getContext('2d', { willReadFrequently: true });
-
+  show(W, H, SCALE, (c) => {
   // The wall: one big blueprint, darker towards the ceiling.
   vGradient(c, 0, 0, W, H, [C.b1, C.b2, C.b2, C.b3, C.b3, C.b4]);
   const inside = frame(c, W, H, 4, C.ink, null);
@@ -49,15 +50,16 @@
     return (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
   };
   const fire = { x: 184, y: 49 }, lamp = { x: 164, y: 15 };
-  glow(c, fire.x, fire.y, 30, [C.b3, '#2b3f59', '#4a4350', '#744b3c', '#9a5a34'], wall, 0.9);
-  glow(c, lamp.x, lamp.y, 15, [C.b3, '#33465c', '#5a4d4a'], wall);
+  glow(c, fire.x, fire.y, 30 + 0.9 * flicker(), [C.b3, '#2b3f59', '#4a4350', '#744b3c', '#9a5a34'], wall, 0.9);
+  glow(c, lamp.x, lamp.y, 15 + 0.6 * sway(2), [C.b3, '#33465c', '#5a4d4a'], wall);
   let at = read();
   for (let y = 0; y < FLOOR; y++) for (let x = 0; x < W; x++) {
     if (wall(x, y) && (x % 8 === 4 || y % 8 === 2)) px(c, x, y, shade(at(x, y), x % 32 === 4 || y % 32 === 2 ? 1.32 : 1.16));
   }
 
-  // A chalk sketch: stairs, with their measurements.
-  const chalk = (rows, x0, y0, col = '#5f8db5') => rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.' && wall(x0 + i, y0 + j)) px(c, x0 + i, y0 + j, col); }));
+  // A chalk sketch: stairs, with their measurements. It gets wiped off and drawn again, both from left to right.
+  const hand = during(0.4, 0.5) * 30, there = (i) => (hand < 15 ? i >= hand : i < hand - 15);
+  const chalk = (rows, x0, y0, col = '#5f8db5') => rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.' && there(i) && wall(x0 + i, y0 + j)) px(c, x0 + i, y0 + j, col); }));
   chalk([
     '#####..........',
     '#...#..........',
@@ -75,7 +77,7 @@
     '#...........#..',
   ], 178, 9);
 
-  // The recipe, pinned to the wall: eight different stones around an empty slot.
+  // The recipe, pinned to the wall: eight different stones around an empty slot. One by one they make way for yet another kind.
   const paper = { x: 5, y: 5, w: 68, h: 39 };
   at = read();
   for (let y = paper.y + 2; y < paper.y + paper.h + 2; y++) for (let x = paper.x + 2; x < paper.x + paper.w + 2; x++) px(c, x, y, shade(at(x, y), 0.55));
@@ -88,7 +90,8 @@
   kinds.forEach((kind, i) => {
     const x = paper.x + 4 + (i % 3) * 11, y = paper.y + 4 + Math.floor(i / 3) * 11 - 1;
     slot(c, x, y, 10, { bg: C.b1, dark: C.b0, light: C.b7 });
-    if (kind) draw(c, stoneBlock(kind, 8), x + 1, y + 1);
+    const t = during(0.08 + i * 0.04, 0.5);
+    if (kind) draw(c, stoneBlock(t > 0 && t < 1 ? SWAP[kind] : kind, 8), x + 1, y + 1);
   });
   draw(c, S.next(), paper.x + 37, paper.y + 15);
   slot(c, paper.x + 48, paper.y + 11, 18 - 1, { bg: C.b1, dark: C.b0, light: C.b7 });
@@ -101,18 +104,17 @@
 
   // Spare stones on the floor, a workbench, and the furnace doing its job.
   [['granite', 5], ['bricks', 15], ['basalt', 25], ['dripstone', 38], ['calcite', 48], ['smooth', 63]]
-    .forEach(([kind, x]) => draw(c, outline(stoneBlock(kind, 8)), x, FLOOR - 9));
-  draw(c, S.craftingTable(), 154, FLOOR - 15);
+    .forEach(([kind, x], i) => draw(c, glint(outline(stoneBlock(kind, 8)), during(0.1 + i * 0.05, 0.2)), x, FLOOR - 9));
+  draw(c, glint(S.craftingTable(), during(0.6, 0.25)), 154, FLOOR - 15);
   draw(c, S.furnace('granite'), 176, FLOOR - 15);
-  draw(c, S.lantern(8), 160, 1);
-  [[181, 34, C.flameHot], [187, 31, C.flame], [184, 27, C.flameHot], [189, 36, C.ember]].forEach(([x, y, col]) => px(c, x, y, col));
+  draw(c, S.lantern(8, 1.3 * sway(0.5)), 160, 1);
+  sparks(c, [[181, 34, C.flameHot], [187, 31, C.flame], [184, 27, C.flameHot], [189, 36, C.ember]], 39, 23);
 
   // A few sparkles.
-  [[146, 8], [192, 31]].forEach(([x, y]) => draw(c, S.sparkle(), x, y));
+  [[146, 8, 1], [192, 31, 0.5]].forEach(([x, y, times]) => twinkle(c, S.sparkle(), x, y, times));
 
   frame(c, W, H, 4, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
+  }, 48);
 </script>
 </body>
 </html>
