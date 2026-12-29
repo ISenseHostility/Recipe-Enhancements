@@ -19,36 +19,40 @@
 <body>
 <div id="art"><div class="layer"></div></div>
 <script>
-  const { C, IRON, GOLD, S, canvas, px, rect, vGradient, dither, draw, frame, scaled, slot, stoneBlock, planksBlock, glassBlock, metalBlock, ready } = PX;
+  const {
+    C, SWAP, IRON, GOLD, S, canvas, px, rect, vGradient, dither, draw, frame, slot, stoneBlock, planksBlock, glassBlock, metalBlock,
+    during, glint, show,
+  } = PX;
   // Drawn at 5x (a finer pixel than the banner's 8x) so the items have room for detail.
   const SCALE = 5, W = 320, CELL = 14, CW = 102, CH = 66, GAP = 4, PAD = 3;
   const H = PAD * 2 + CH * 2 + GAP;
 
-  const st = (kind) => stoneBlock(kind, 10);
-  const g = (col) => glassBlock(col, 10);
+  // A slot with two pictures shows the second one for a while: any stone will do, and any glass.
+  const st = (kind) => [stoneBlock(kind, 10), stoneBlock(SWAP[kind], 10)];
+  const g = (...cols) => cols.map((col) => glassBlock(col, 10));
   const pl = planksBlock(10), _ = null;
   const iron = S.ingot(IRON), gold = S.ingot(GOLD);
   const cards = [
-    { name: 'Any stone will do', note: 'Furnaces, tools, pistons', out: S.furnace('cobblestone'), n: '',
+    { name: 'Any stone will do', note: 'Furnaces, tools, pistons', out: () => S.furnace('cobblestone'), n: '',
       in: [st('granite'), st('cobblestone'), st('deepslate'), st('calcite'), _, st('andesite'), st('blackstone'), st('diorite'), st('tuff')] },
-    { name: 'Any glass, any color', note: 'Bottles, beacons, sensors', out: S.bottle(), n: '3',
-      in: [g('#e0607c'), _, g('#5bc46a'), _, g('#f0b63c'), _, _, _, _] },
-    { name: 'Six stairs from six', note: 'Not four. For every wood.', out: S.stairs(), n: '6',
+    { name: 'Any glass, any color', note: 'Bottles, beacons, sensors', out: () => S.bottle(), n: '3',
+      in: [g('#e0607c', '#4fb8e0'), _, g('#5bc46a', '#b56be0'), _, g('#f0b63c', '#e8f0f4'), _, _, _, _] },
+    { name: 'Six stairs from six', note: 'Not four. For every wood.', out: () => S.stairs(), n: '6',
       in: [pl, _, _, pl, pl, _, pl, pl, pl] },
-    { name: 'Craftable saddles', note: 'No more dungeon luck.', out: S.saddle(), n: '',
+    { name: 'Craftable saddles', note: 'No more dungeon luck.', out: () => S.saddle(), n: '',
       in: [S.leather(), iron, S.leather(), S.hook(), _, S.hook(), _, _, _] },
-    { name: 'Craftable horse armor', note: 'From leather to diamond.', out: S.horseArmor(IRON), n: '',
+    { name: 'Craftable horse armor', note: 'From leather to diamond.', out: () => S.horseArmor(IRON), n: '',
       in: [iron, _, _, iron, metalBlock(IRON, 10), iron, iron, _, iron] },
-    { name: 'Craftable bells', note: 'Leave the villagers theirs.', out: S.bell(), n: '',
+    { name: 'Craftable bells', note: 'Leave the villagers theirs.', out: (t) => S.bell(Math.round(Math.sin(4 * Math.PI * t))), hangs: true, n: '',
       in: [S.stick(), S.stick(), S.stick(), _, gold, _, gold, S.nugget(GOLD), gold] },
   ];
 
+  const corner = (i) => [PAD + (i % 3) * (CW + GAP), PAD + Math.floor(i / 3) * (CH + GAP)];
+  const R = 26, result = (x0, y0) => [x0 + 6 + CELL * 3 + 18, y0 + 28];
+
   document.fonts.ready.then(() => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
-    const layer = document.querySelector('.layer');
-    cards.forEach((card, i) => {
-      const x0 = PAD + (i % 3) * (CW + GAP), y0 = PAD + Math.floor(i / 3) * (CH + GAP);
+    show(W, H, SCALE, (c) => cards.forEach((card, i) => {
+      const [x0, y0] = corner(i);
       // The card: a sheet of blueprint paper with cut corners.
       const sheet = canvas(CW, CH), k = sheet.getContext('2d');
       vGradient(k, 0, 0, CW, CH, [C.b4, C.b3, C.b2]);
@@ -57,19 +61,27 @@
       for (let x = 2; x < CW - 2; x++) { px(k, x, 1, C.b6); px(k, x, CH - 2, C.b1); }
       c.drawImage(sheet, x0, y0);
 
-      // The 3×3 grid, the arrow and the result.
+      // The 3×3 grid, the arrow and the result. They shine and hop in that order, one card after the other.
+      const start = 0.02 + i * 0.09, hop = (t, high) => Math.round(high * Math.sin(Math.PI * Math.min(1, t * 1.6)));
       const gx = x0 + 6, gy = y0 + 20;
-      card.in.forEach((spr, j) => {
+      card.in.forEach((item, j) => {
         const x = gx + (j % 3) * CELL, y = gy + Math.floor(j / 3) * CELL;
         slot(c, x, y, CELL, { bg: C.b1, dark: C.b0, light: C.b5 });
-        if (spr) draw(c, spr, x + Math.floor((CELL - spr.w) / 2), y + Math.floor((CELL - spr.h) / 2));
+        if (!item) return;
+        const t = during(start + j * 0.02, 0.12), other = during(start + j * 0.02, 0.6);
+        const spr = Array.isArray(item) ? item[other > 0 && other < 1 ? 1 : 0] : glint(item, t);
+        draw(c, spr, x + Math.floor((CELL - spr.w) / 2), y + Math.floor((CELL - spr.h) / 2) - hop(t, 1));
       });
-      draw(c, S.next(), gx + CELL * 3 + 4, gy + 17);
-      const R = 26, rx = gx + CELL * 3 + 18, ry = gy + 8;
+      draw(c, S.next(), gx + CELL * 3 + 4 + hop(during(start + 0.18, 0.12), 1), gy + 17);
+      const [rx, ry] = result(x0, y0), t = during(start + 0.26, 0.25), out = glint(card.out(t), t);
       rect(c, rx - 1, ry - 1, R + 2, R + 2, C.ink);
       slot(c, rx, ry, R, { bg: C.b1, dark: C.b0, light: C.b6 });
-      draw(c, card.out, rx + Math.floor((R - card.out.w) / 2), ry + Math.floor((R - card.out.h) / 2));
+      draw(c, out, rx + Math.floor((R - out.w) / 2), ry + Math.floor((R - out.h) / 2) - (card.hangs ? 0 : hop(t, 2)));
+    }), 48);
 
+    const layer = document.querySelector('.layer');
+    cards.forEach((card, i) => {
+      const [x0, y0] = corner(i), [rx, ry] = result(x0, y0);
       const t = document.createElement('div');
       t.className = 'card';
       t.style.left = (x0 + 7) * SCALE + 'px';
@@ -85,8 +97,6 @@
         layer.append(n);
       }
     });
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
   });
 </script>
 </body>

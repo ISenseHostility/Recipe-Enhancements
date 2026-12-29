@@ -109,6 +109,12 @@
       Math.round(parseInt(hex.slice(1 + i, 3 + i), 16) * f))).toString(16).padStart(2, '0')).join('');
   }
 
+  /** Mixes two hex colours: 0 gives `a`, 1 gives `b`. */
+  function mix(a, b, t) {
+    return '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t)
+      .toString(16).padStart(2, '0')).join('');
+  }
+
   // ------------------------------------------------------------- dithering
   const BAYER4 = [
     [0, 8, 2, 10],
@@ -239,6 +245,11 @@
     return { w: spr.w + 2, h: spr.h + 2, data };
   }
 
+  /** Moves row `y` of a sprite `by(y)` pixels to the right, for things that swing. What leaves the sprite is gone. */
+  function lean(spr, by) {
+    return { ...spr, data: spr.data.map((row, y) => row.map((_, x) => row[x - by(y)] || null)) };
+  }
+
   /** Draws a sprite onto its own canvas, scaled by `s`. */
   function spriteCanvas(spr, s) {
     const c = canvas(spr.w, spr.h);
@@ -320,6 +331,12 @@
     smooth:      { fill: '#a0a5ab', light: '#c6cad0', dark: '#747a82', a: '#989da4', b: '#a9aeb4', pattern: 'smooth' },
   };
 
+  /** Any stone will do: the kind that takes the place of another one for a while. */
+  const SWAP = {
+    granite: 'smooth', cobblestone: 'dripstone', deepslate: 'granite', calcite: 'basalt',
+    andesite: 'bricks', blackstone: 'stone', diorite: 'deepslate', tuff: 'calcite',
+  };
+
   /** How a pattern colours pixel (x, y) of an n×n face: 'a' darker, 'b' lighter or null. */
   const PATTERNS = {
     specks: (x, y, r) => (r < 0.22 ? 'a' : r < 0.4 ? 'b' : null),
@@ -375,7 +392,6 @@
 
   /** A block of stained glass: see-through, with a frame and a glint. `under` shows through. */
   function glassBlock(col, n = 10, under = C.b1) {
-    const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
     const data = [];
     for (let y = 0; y < n; y++) {
       const row = [];
@@ -445,11 +461,12 @@
       'oLLLLLLLLLLLLLDo',
       'oDDDDDDDDDDDDDDo',
       'oL...kkkkkk...Do',
-      'oL..kkkekkkk..Do',
-      'oL..kefeefek..Do',
-      'oL..kfhffhfk..Do',
-      'oL..kfchhcfk..Do',
-      'oL..khcwwchk..Do',
+      ...[
+        ['kkkekkkk', 'kefeefek', 'kfhffhfk', 'kfchhcfk', 'khcwwchk'],
+        ['kkkkkekk', 'keekfefk', 'kffhfhfk', 'kfhchcfk', 'khcwwchk'],
+        ['kkekkekk', 'kefkefek', 'kfhfffhk', 'kfchhcfk', 'khcwwchk'],
+        ['kkkkkkkk', 'kekeefkk', 'kfefhffk', 'kfhchhfk', 'khcwwchk'],
+      ][Math.floor(clock.at / 3) % 4].map((fire) => `oL..${fire}..Do`),
       'omDDDDDDDDDDDDDo',
       'oooooooooooooooo',
     ];
@@ -458,19 +475,19 @@
     return { w: 16, h: 16, data };
   };
 
-  /** A lantern hanging from a chain of `chain` pixels. */
-  S.lantern = (chain = 4) => sprite([
+  /** A lantern hanging from a chain of `chain` pixels. `swing` (-1 to 1) moves it to the side. */
+  S.lantern = (chain = 4, swing = 0) => lean(sprite([
     ...Array.from({ length: chain }, (_, i) => (i % 2 ? '....o....' : '....g....')),
     '...ooo...',
     '..ogggo..',
     '.ooooooo.',
-    '.ogffhgo.',
-    '.ofhcwfo.',
-    '.ofcwcfo.',
-    '.ofhcffo.',
+    ...[
+      ['.ogffhgo.', '.ofhcwfo.', '.ofcwcfo.', '.ofhcffo.'],
+      ['.ogfhfgo.', '.ofhwcfo.', '.ofcwcho.', '.offchfo.'],
+    ][Math.floor(clock.at / 6) % 2],
     '.ogggggo.',
     '.ooooooo.',
-  ], { o: C.ink, g: C.s3, f: C.flame, h: C.flameHot, c: C.flameCore, w: C.white });
+  ], { o: C.ink, g: C.s3, f: C.flame, h: C.flameHot, c: C.flameCore, w: C.white }), (y) => Math.round(swing * Math.min(1, y / chain)));
 
   // ---- item icons, about 12×12 with their outline
   S.bottle = () => sprite([
@@ -595,8 +612,8 @@
     'DDDDDDDDDDDD',
   ], { T: { fill: '#f0cc96' }, P: { fill: C.plank }, S: { fill: C.wood }, D: { fill: C.woodDark } }, { flat: 'TPSD' });
 
-  /** A golden bell under a wooden beam. */
-  S.bell = () => sprite([
+  /** A golden bell under a wooden beam. `swing` is -1, 0 or 1, and the clapper trails behind. */
+  S.bell = (swing = 0) => lean(sprite([
     'oooooooooooooo',
     'oPPPPPPPPPPPPo',
     'oppppppppppppo',
@@ -612,16 +629,16 @@
     '..ooooGGoooo..',
     '.....oGdo.....',
     '......oo......',
-  ], { o: C.ink, P: C.plank, p: C.wood, s: C.s5, g: C.gold, G: C.goldLight, L: C.goldLight, d: C.goldDark });
+  ], { o: C.ink, P: C.plank, p: C.wood, s: C.s5, g: C.gold, G: C.goldLight, L: C.goldLight, d: C.goldDark }), (y) => (y < 5 ? 0 : y < 12 ? swing : -swing));
 
   /** Something for the footer: a zombie's head, front on. */
-  S.zombie = () => sprite([
+  S.zombie = (blink = false) => sprite([
     'oooooooooooo',
     'oLLLLLLLLLgo',
     'oLggGggggggo',
     'oggggggGgggo',
     'ogGggggggggo',
-    'okkkggggkkko',
+    blink ? 'ogGggggGgggo' : 'okkkggggkkko',
     'okkkggggkkko',
     'ogggDDDDgggo',
     'ogGgDDDDgggo',
@@ -630,15 +647,15 @@
     'oooooooooooo',
   ], { o: C.ink, g: '#5f9a52', G: '#4f8544', L: '#7cb86c', d: '#3c6a35', D: '#4a7c40', k: '#18241a' });
 
-  /** The head it turns into: brown hair, blue eyes. */
-  S.playerHead = () => sprite([
+  /** The head it turns into: brown hair, blue eyes. `look` is 'closed' or 'left' for something else than straight ahead. */
+  S.playerHead = (look) => sprite([
     'oooooooooooo',
     'ohhhhhhhhhho',
     'ohHhhhhHhhho',
     'ohhhhhhhhhho',
     'ohsssssssSho',
     'osssssssssSo',
-    'oswBssssBwSo',
+    { closed: 'osSSssssSSSo', left: 'osBwssssBwSo' }[look] || 'oswBssssBwSo',
     'ossssNNsssSo',
     'ossmnnnnmsSo',
     'ossmmmmmmsSo',
@@ -727,14 +744,14 @@
     '..##...',
   ], { fill: C.chalk, light: C.white, dark: C.chalkDark, outline: C.ink });
 
-  /** A shield with a tick, for the versions with long-term support. */
-  S.shield = () => bevel(12, 14, (x, y) => {
+  /** A shield with a tick, for the versions with long-term support. `ticked` is how many columns of the tick are drawn. */
+  S.shield = (ticked = 8) => bevel(12, 14, (x, y) => {
     const X = Math.abs(x + 0.5 - 6);
     return y < 8 ? X <= 6 : X <= 6 - (y - 7) * 0.92;
   }, {
     fill: C.b6, light: C.b8, dark: C.b4, outline: C.ink,
     paint: (x, y) => ([[2, 6], [3, 7], [4, 8], [5, 7], [6, 6], [7, 5], [8, 4], [9, 3], [2, 7], [3, 8], [4, 9], [5, 8], [6, 7], [7, 6], [8, 5], [9, 4]]
-      .some(([a, b]) => a === x && b === y) ? C.white : null),
+      .some(([a, b]) => a === x && b === y && a - 2 < ticked) ? C.white : null),
   });
 
   S.puzzle = () => mask([
@@ -756,7 +773,7 @@
     '############....',
   ], { fill: C.cyan, light: C.cyanLight, dark: C.cyanDark, outline: C.ink });
 
-  S.bubble = () => {
+  S.bubble = (typed = 3) => {
     const inside = (x, y) => {
       const X = x + 0.5, Y = y + 0.5;
       const inRect = (X >= 1 && X <= 14 && Y >= 0 && Y <= 9) && !(
@@ -764,7 +781,7 @@
       const tail = Y > 9 && Y <= 12 && X >= 3 && X <= 3 + (12 - Y) * 1.4 + 0.5;
       return inRect || tail;
     };
-    const dots = [[4, 4], [5, 4], [7, 4], [8, 4], [10, 4], [11, 4], [4, 5], [5, 5], [7, 5], [8, 5], [10, 5], [11, 5]];
+    const dots = [[4, 4], [5, 4], [4, 5], [5, 5], [7, 4], [8, 4], [7, 5], [8, 5], [10, 4], [11, 4], [10, 5], [11, 5]].slice(0, typed * 4);
     return bevel(15, 12, inside, {
       fill: C.chalk, light: C.white, dark: C.chalkDark, outline: C.ink,
       paint: (x, y) => (dots.some(([a, b]) => a === x && b === y) ? C.b3 : null),
@@ -783,8 +800,8 @@
     return compose(head.w, head.h + handle.h - 1, [[handle, 5, head.h - 1], [head, 0, 0]]);
   };
 
-  /** A rolled-out blueprint: a grid and a sketch on blue paper. */
-  S.blueprint = () => sprite([
+  /** A rolled-out blueprint: a grid and a sketch on blue paper. `sketched` is how many columns of the sketch are drawn. */
+  S.blueprint = (sketched = 8) => sprite([
     '.oooooooooooo.',
     'oWWWWWWWWWWWwo',
     'owbbbbbbbbbbwo',
@@ -798,7 +815,76 @@
     'owbbbbbbbbbbwo',
     'owwwwwwwwwwwwo',
     '.oooooooooooo.',
-  ], { o: C.ink, W: C.white, w: C.chalkDim, b: C.b5, c: C.b8 });
+  ].map((row) => [...row].map((ch, x) => (ch === 'c' && x - 3 >= sketched ? 'b' : ch)).join('')), { o: C.ink, W: C.white, w: C.chalkDim, b: C.b5, c: C.b8 });
+
+  // ------------------------------------------------------------- movement
+  /** Where the loop is: frame `at` of `frames`. `show` sets it and everything that moves reads it. A PNG is frame 0. */
+  const clock = { at: 0, frames: 24 };
+
+  /** A sine wave from -1 to 1 that fits `times` whole periods into 24 frames. It is 0 on the first frame. */
+  function sway(times = 1) {
+    return Math.sin(2 * Math.PI * clock.at * times / 24);
+  }
+
+  /** How far (0..1) something is on its way that starts over `times` times per loop. It is `phase` on the first frame. */
+  function loop(times = 1, phase = 0) {
+    return ((clock.at * times / clock.frames + phase) % 1 + 1) % 1;
+  }
+
+  /** How far (0..1) something is that happens once per loop, from `start` and for `length` (both parts of the loop). */
+  function during(start, length) {
+    return Math.max(0, Math.min(1, (loop() - start) / length));
+  }
+
+  /** A flame that breathes: -1 low, 0 as on the PNG, 1 high. */
+  function flicker() {
+    return Math.round(0.9 * sway() + 0.9 * sway(3));
+  }
+
+  /** A shine that sweeps over a sprite once per loop, from the top left. `t` is how far it is. */
+  function glint(spr, t = loop(), color = '#ffffff', keep = C.ink) {
+    const at = Math.round(t * (spr.w + spr.h + 6)) - 3;
+    return { w: spr.w, h: spr.h, data: spr.data.map((row, y) => row.map((c, x) => (
+      c && c !== keep && at > 0 && x + y >= at && x + y < at + 3 ? mix(c, color, x + y === at + 1 ? 0.6 : 0.3) : c))) };
+  }
+
+  /**
+   * Sparks above a fire, one per [x, y, colour] on the first frame. They rise from `base` to `top`, where they burn
+   * out, `times` times per loop.
+   */
+  function sparks(ctx, list, base, top, times = 1, mask = () => true) {
+    list.forEach(([x, y, color], i) => {
+      const t = loop(times, (base - y) / (base - top)), Y = base - Math.round(t * (base - top));
+      const X = x + Math.round(1.2 * (Math.sin(2 * Math.PI * loop(2) + i) - Math.sin(i)));
+      if (mask(X, Y)) px(ctx, X, Y, clock.at > 0 && t > 0.85 ? C.ember : color);
+    });
+  }
+
+  /** A sparkle that shrinks to its core and grows back, `times` times per 24 frames. It is full on the first frame. */
+  function twinkle(ctx, spr, x, y, times = 1) {
+    const reach = Math.round(1 + 1.4 * Math.cos(2 * Math.PI * clock.at * times / 24)), m = (spr.w - 1) / 2;
+    for (let j = 0; j < spr.h; j++) for (let i = 0; i < spr.w; i++) {
+      if (Math.hypot(i - m, j - m) <= reach) px(ctx, x + i, y + j, spr.data[j][i]);
+    }
+  }
+
+  /** Paints the art `scale` times as big into `into`, and lets the renderer ask for every other frame of the loop. */
+  function show(w, h, scale, paint, frames = 1, into = document.getElementById('art')) {
+    const big = canvas(w * scale, h * scale), out = big.getContext('2d');
+    out.imageSmoothingEnabled = false;
+    into.prepend(big);
+    global.FRAMES = frames;
+    global.renderFrame = (at) => {
+      clock.at = at;
+      clock.frames = frames;
+      const art = canvas(w, h);
+      paint(art.getContext('2d', { willReadFrequently: true }));
+      out.clearRect(0, 0, big.width, big.height);
+      out.drawImage(art, 0, 0, big.width, big.height);
+    };
+    global.renderFrame(0);
+    ready();
+  }
 
   // ------------------------------------------------------------- scenery
   /** Blueprint paper: a faint square grid every `n` pixels, a little stronger every fourth line. */
@@ -961,10 +1047,11 @@
   }
 
   global.PX = {
-    C, STONES, IRON, GOLD, S,
-    rng, canvas, px, rect, scaled, shade, dither, vGradient, glow,
+    C, STONES, SWAP, IRON, GOLD, S,
+    rng, canvas, px, rect, scaled, shade, mix, dither, vGradient, glow,
     sprite, bevel, mask, shaded, draw, compose, outline, spriteCanvas,
     stoneTexture, stoneBlock, planksBlock, glassBlock, metalBlock, slot, grid, boards,
+    clock, sway, loop, during, flicker, glint, sparks, twinkle, show,
     frame, icon, ready, param,
   };
 })(window);

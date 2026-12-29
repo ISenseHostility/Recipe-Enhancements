@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="branding/banner.png" alt="Recipe Enhancements" width="100%">
+<img src="branding/banner.gif" alt="Recipe Enhancements" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/424339?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=0e2038&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/recipe-enhancements)
 [![Minecraft LTS: 1.20.1, 1.21.1 and 26.x](https://img.shields.io/badge/Minecraft%20LTS-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.x-3181bd?style=for-the-badge&labelColor=0e2038)](#supported-versions)
@@ -19,16 +19,16 @@
 </div>
 
 <a name="about"></a>
-<img src="branding/headers/about.png" alt="About" width="100%">
+<img src="branding/headers/about.gif" alt="About" width="100%">
 
 **Recipe Enhancements** makes Minecraft's recipes a little better. It adds the ones that should have been there all along and fixes a few that never made much sense: a furnace can be built from **any stone**, a bottle from **any glass**, six planks make **six stairs**, and saddles, bells and horse armor finally have a recipe.
 
 There are no new items or blocks, and nothing to configure. It still feels like vanilla, just with fewer moments of "why can't I craft that?"
 
 <a name="features"></a>
-<img src="branding/headers/features.png" alt="Features" width="100%">
+<img src="branding/headers/features.gif" alt="Features" width="100%">
 
-<img src="branding/showcase.png" alt="Six recipes: a furnace from any stone, bottles from any glass, six stairs from six planks, a saddle, horse armor and a bell" width="100%">
+<img src="branding/showcase.gif" alt="Six recipes: a furnace from any stone, bottles from any glass, six stairs from six planks, a saddle, horse armor and a bell" width="100%">
 
 - **🪨 Any stone will do:** granite, deepslate, tuff, basalt and friends are just as good as cobblestone for furnaces, stone tools, pistons, dispensers and more. Mix them however you like.
 - **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals take stained and tinted glass, too.
@@ -41,7 +41,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 - **🖥️ Server-side:** in multiplayer only the server needs the mod.
 
 <a name="recipes"></a>
-<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+<img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 The mod has 139 recipes on 1.20.1 and 1.21.1 and around 150 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
 
@@ -107,7 +107,7 @@ The mod has 139 recipes on 1.20.1 and 1.21.1 and around 150 on 26.x. A recipe vi
 | Red dye | Sweet berries (furnace or smoker) |
 
 <a name="installation"></a>
-<img src="branding/headers/installation.png" alt="Installation" width="100%">
+<img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
 Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/recipe-enhancements) and put it in your `mods` folder:
 
@@ -120,7 +120,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 For multiplayer, the mod only has to be on the server.
 
 <a name="supported-versions"></a>
-<img src="branding/headers/supported-versions.png" alt="Supported versions" width="100%">
+<img src="branding/headers/supported-versions.gif" alt="Supported versions" width="100%">
 
 These are the long-term support (**LTS**) versions. They all get new recipes and bug fixes.
 
@@ -133,7 +133,7 @@ These are the long-term support (**LTS**) versions. They all get new recipes and
 One jar per loader covers all of 26.x. Files for older Minecraft versions stay on CurseForge, but they don't get updates anymore.
 
 <a name="compatibility"></a>
-<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+<img src="branding/headers/compatibility.gif" alt="Compatibility" width="100%">
 
 - **Other mods' materials:** the recipes use item tags, so stone, cobblestone and glass from other mods work if those mods put them in the loaders' shared tags (`#c:` or `#forge:`).
 - **Your own rules:** a datapack can add items to `#recipe_enhancements:stones` and `#recipe_enhancements:glass`, or replace those lists.
@@ -143,7 +143,7 @@ One jar per loader covers all of 26.x. Files for older Minecraft versions stay o
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Recipe-Enhancements/issues).
 
 <a name="faq"></a>
-<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+<img src="branding/headers/faq.gif" alt="FAQ" width="100%">
 
 **Why does my furnace turn kelp into green dye?**<br>
 That's one of the mod's recipes. Use a smoker or a campfire to get dried kelp.
@@ -158,7 +158,7 @@ No, the mod only has to be on the server.
 The old files are still on CurseForge, but only 1.20.1, 1.21.1 and 26.x get updates.
 
 <a name="building-from-source"></a>
-<img src="branding/headers/building.png" alt="Building from source" width="100%">
+<img src="branding/headers/building.gif" alt="Building from source" width="100%">
 
 Gradle has to run on Java 25.
 
@@ -193,10 +193,10 @@ It needs Python 3.9 or newer, Java 17, 21 and 25, and about 5 GB of disk space. 
 **Releasing:** set the new `version` in `gradle.properties`, describe it at the top of [`CHANGELOG.md`](CHANGELOG.md), and run the [`publish-curseforge`](.github/workflows/publish-curseforge.yml) workflow from the Actions tab. It builds the jars and uploads them to CurseForge, and needs a repository secret named `CURSEFORGE_TOKEN` with a [CurseForge API token](https://legacy.curseforge.com/account/api-tokens). Its dry run shows what it would upload.
 
 <a name="support"></a>
-<img src="branding/headers/support.png" alt="Support" width="100%">
+<img src="branding/headers/support.gif" alt="Support" width="100%">
 
 Bugs and recipe ideas go to the [issue tracker](https://github.com/ISenseHostility/Recipe-Enhancements/issues). Please include your Minecraft version and mod loader.
 
 Recipe Enhancements is © 2021 ISenseHostility and released under the [MIT License](LICENSE).
 
-<img src="branding/footer.png" alt="Happy crafting" width="100%">
+<img src="branding/footer.gif" alt="Happy crafting" width="100%">

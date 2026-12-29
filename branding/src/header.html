@@ -21,15 +21,16 @@
   </div>
 </div>
 <script>
-  const { C, STONES, canvas, px, vGradient, glow, dither, draw, compose, S, frame, scaled, rng, stoneBlock, ready, param } = PX;
+  const {
+    C, STONES, px, vGradient, glow, dither, draw, compose, S, frame, rng, stoneBlock,
+    sway, loop, during, glint, show, param,
+  } = PX;
   const W = 200, H = 20, SCALE = 8;
-  const title = param('title', 'Section');
+  const title = param('title', 'Section'), iconName = param('icon', 'star');
   document.querySelector('.back').textContent = title;
   document.querySelector('.front i').textContent = title;
 
-  document.fonts.ready.then(() => {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  document.fonts.ready.then(() => show(W, H, SCALE, (c) => {
     vGradient(c, 0, 0, W, H, [C.b4, C.b3, C.b2]);
     const inside = frame(c, W, H, 3, C.ink, null);
 
@@ -37,9 +38,9 @@
     for (let y = 2; y < H - 2; y++) for (let x = 1; x < W - 1; x++) if (x % 8 === 4 || y === 10) px(c, x, y, y < 8 ? C.b5 : C.b4);
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.b6); px(c, x, H - 2, C.b1); }
 
-    // A wall of every kind of stone slides in from the right.
+    // A wall of every kind of stone slides in from the right. Half of them catch the light, each in its own time.
     const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
-    const rand = rng(title.length * 13 + 7);
+    const rand = rng(title.length * 13 + 7), when = rng(title.length + 80);
     const kinds = Object.keys(STONES);
     const n = 7, wall = new Map();
     let last = [];
@@ -49,7 +50,8 @@
         let k;
         do { k = kinds[Math.floor(rand() * kinds.length)]; } while (k === now[col - 1] || k === last[col] || k === last[col - 1]);
         now[col] = k;
-        const spr = stoneBlock(k, n);
+        const shines = when() < 0.5, start = 0.05 + when() * 0.55;
+        const spr = shines ? glint(stoneBlock(k, n), during(start, 0.35)) : stoneBlock(k, n);
         // Running bond: the second course is shifted by half a block.
         const x0 = W - 2 - (col + 1) * n + (row ? 3 : 0);
         for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) wall.set((x0 + x) + ',' + (3 + row * n + y), spr.data[y][x]);
@@ -72,30 +74,38 @@
     // A furnace set into the wall near the end.
     draw(c, S.furnace('cobblestone'), W - 26, 2);
 
-    // Section icon on the left.
+    // Section icon on the left. Every icon moves a little.
+    const bob = Math.round(0.8 * sway()), drawn = loop() < 0.25 ? 8 : Math.floor((loop() - 0.4) * 24);
     const icons = {
-      blueprint: () => S.blueprint(),
-      star: () => S.star(),
-      table: () => S.craftingTable(),
-      shield: () => S.shield(),
+      blueprint: () => S.blueprint(drawn),
+      star: () => {
+        // Twinkles in two corners.
+        const shine = sway(), dot = (color) => ({ w: 1, h: 1, data: [[color]] }), parts = [[S.star(), 2, 2]];
+        [[2, 3], [12, 11]].forEach(([x, y]) => {
+          if (shine > 0.75) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, j]) => parts.push([dot(C.goldLight), x + i, y + j]));
+          if (shine > 0.3) parts.push([dot(C.white), x, y]);
+        });
+        return compose(15, 15, parts);
+      },
+      table: () => glint(S.craftingTable(), during(0.05, 0.6)),
+      shield: () => S.shield(drawn),
       puzzle: () => S.puzzle(),
       question: () => S.question(),
       hammer: () => S.hammer(),
-      bubble: () => S.bubble(),
+      bubble: () => S.bubble([3, 0, 1, 2][Math.floor(loop() * 4)]),
       arrow: () => {
         const a = S.arrow(), t = S.tray();
-        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, bob]]);
       },
     };
-    const spr = icons[param('icon', 'star')]();
+    const spr = icons[iconName]();
     const box = { x: 3, y: 1, w: 18, h: 18 };
     glow(c, box.x + box.w / 2, box.y + box.h / 2, 11, [C.b4, C.b5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
-    draw(c, spr, box.x + Math.floor((box.w - spr.w) / 2), box.y + Math.floor((box.h - spr.h) / 2));
+    const [right, down] = { puzzle: [Math.max(0, bob), 0], question: [0, bob], hammer: [0, sway(2) > 0.6 ? 1 : 0] }[iconName] || [0, 0];
+    draw(c, spr, box.x + Math.floor((box.w - spr.w) / 2) + right, box.y + Math.floor((box.h - spr.h) / 2) + down);
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
-  });
+  }, 24));
 </script>
 </body>
 </html>

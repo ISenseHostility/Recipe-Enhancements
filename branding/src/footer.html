@@ -28,35 +28,34 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, draw, S, frame, scaled, shade, boards, ready } = PX;
+  const { C, px, vGradient, glow, draw, S, frame, shade, boards, clock, during, flicker, glint, sparks, show } = PX;
   const W = 200, H = 26, SCALE = 8, FLOOR = 22;
-  const art = canvas(W, H);
-  const c = art.getContext('2d', { willReadFrequently: true });
+  show(W, H, SCALE, (c) => {
   vGradient(c, 0, 0, W, H, [C.b1, C.b2, C.b3, C.b4]);
   const inside = frame(c, W, H, 3, C.ink, null);
   const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
   const wall = (x, y) => inner(x, y) && y < FLOOR;
-  glow(c, 184, 17, 22, [C.b3, '#2b3f59', '#4a4350', '#744b3c'], wall, 0.8);
+  glow(c, 184, 17, 22 + 0.8 * flicker(), [C.b3, '#2b3f59', '#4a4350', '#744b3c'], wall, 0.8);
   const d = c.getImageData(0, 0, W, H).data;
   const at = (x, y) => '#' + [0, 1, 2].map((k) => d[(y * W + x) * 4 + k].toString(16).padStart(2, '0')).join('');
   for (let y = 0; y < FLOOR; y++) for (let x = 0; x < W; x++) if (wall(x, y) && (x % 8 === 4 || y % 8 === 2)) px(c, x, y, shade(at(x, y), 1.16));
   boards(c, 0, FLOOR, W, H - FLOOR, inner, (x) => Math.abs(x - 184) < 18);
 
-  // A zombie head, a few pots of dye, and what comes out of it.
-  draw(c, S.zombie(), 4, FLOOR - 11);
-  draw(c, S.dye('#7d4a26'), 18, FLOOR - 6);
-  draw(c, S.dye('#4a5fd0'), 27, FLOOR - 6);
-  draw(c, S.dye('#f08a2c'), 36, FLOOR - 6);
-  draw(c, S.playerHead(), 46, FLOOR - 11);
+  // A zombie head, a few pots of dye, and what comes out of it. They hop in that order.
+  const t = clock.at, hop = (start) => FLOOR - Math.round(2 * Math.sin(Math.PI * during(start, 0.1)));
+  draw(c, S.zombie(t > 30 && t < 34), 4, hop(0.08) - 11);
+  draw(c, S.dye('#7d4a26'), 18, hop(0.17) - 6);
+  draw(c, S.dye('#4a5fd0'), 27, hop(0.24) - 6);
+  draw(c, S.dye('#f08a2c'), 36, hop(0.31) - 6);
+  draw(c, S.playerHead((t > 24 && t < 28) || (t > 41 && t < 44) ? 'closed' : t > 27 && t < 42 ? 'left' : ''), 46, hop(0.4) - 11);
 
   // The workbench and the furnace on the right.
-  draw(c, S.craftingTable(), 154, FLOOR - 15);
+  draw(c, glint(S.craftingTable(), during(0.6, 0.25)), 154, FLOOR - 15);
   draw(c, S.furnace('granite'), 176, FLOOR - 15);
-  [[183, 4, C.flameHot], [187, 2, C.flame]].forEach(([x, y, col]) => px(c, x, y, col));
+  sparks(c, [[183, 4, C.flameHot], [187, 2, C.flame]], 6, 1, 2);
 
   frame(c, W, H, 3, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
+  }, 48);
 </script>
 </body>
 </html>
