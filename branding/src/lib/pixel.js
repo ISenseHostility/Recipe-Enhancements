@@ -842,7 +842,7 @@
    * A furnace pieced together from every stone lying around, which is what the
    * mod is about. Seen from slightly above; 24×23 plus the outline.
    */
-  S.patchworkFurnace = () => {
+  S.patchworkFurnace = (lick = () => 0) => {
     const W = 24, H = 23;
     const data = Array.from({ length: H }, () => Array(W).fill(null));
     const set = (x, y, c) => { if (y >= 0 && y < H && x >= 0 && x < W) data[y][x] = c; };
@@ -884,15 +884,23 @@
       'DDDDDDDDDDDDDD',
     ];
     const pal = { k: '#191316', e: C.ember, f: C.flame, h: C.flameHot, c: C.flameCore, w: C.white, L: STONES.smooth.light, D: STONES.smooth.dark };
+    // `lick(i)` is how much taller the flames are in column i.
     fire.forEach((r, j) => [...r].forEach((ch, i) => {
       if (ch === '.') set(5 + i, 10 + j, STONES[i < 7 ? 'andesite' : 'tuff'].dark);
-      else set(5 + i, 10 + j, pal[ch]);
+      else if (j > 10) set(5 + i, 10 + j, pal[ch]);
+      else set(5 + i, 10 + j, pal[fire[Math.max(0, Math.min(10, j + lick(i)))][i]] || pal.k);
     }));
     return outline({ w: W, h: H, data });
   };
 
+  /** The icon moves in icon.gif: this many frames, then it starts over. The first frame is icon.png. */
+  const ICON_FRAMES = 24;
+
   /** The mod icon: the patchwork furnace on blueprint paper, with a bright plus. */
-  function icon() {
+  function icon(f = 0) {
+    // Two waves run through the fire in opposite directions. Both start at 0, so the first frame is the fire as drawn.
+    const turn = 2 * Math.PI * f / ICON_FRAMES;
+    const lick = (i) => Math.round(1.1 * (Math.sin(2 * turn + i * 0.9) - Math.sin(i * 0.9)) + 0.8 * (Math.sin(3 * turn - i * 1.7) - Math.sin(-i * 1.7)));
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d', { willReadFrequently: true });
@@ -912,14 +920,24 @@
     }
 
     // The furnace, with its shadow on the paper.
-    const art = S.patchworkFurnace(), ax = 2, ay = 6;
+    const art = S.patchworkFurnace(lick), ax = 2, ay = 6;
     at = read();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const row = art.data[y - ay - 1];
       if (inner(x, y) && row && row[x - ax - 2]) px(c, x, y, shade(at(x, y), 0.5));
     }
     draw(c, art, ax, ay);
-    draw(c, S.plus(9, 3), 20, 1);
+    // Sparks, as far as the top of the arch.
+    [[12, 2], [16, 9], [14, 16]].forEach(([x, start], i) => {
+      const age = f - start;
+      if (age >= 0 && age < 5) px(c, x + Math.round(Math.sin(age + i)), 21 - age, age < 3 ? C.flameHot : C.ember);
+    });
+    // The plus bobs up and down, and a glint runs over it.
+    const plus = S.plus(9, 3), py = 1 + (f > 5 && f < 18 ? 1 : 0), glint = f * 2 - 8;
+    draw(c, plus, 20, py);
+    plus.data.forEach((row, j) => row.forEach((col, i) => {
+      if (col && col !== C.ink && (i + j === glint || i + j === glint + 1)) px(c, 20 + i, py + j, C.white);
+    }));
 
     // Bevelled edge: lit along the top and left, in shadow along the bottom and right.
     frame(c, W, H, 3, C.ink, null);
