@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2
+
+**Changed**
+
+- Repeaters, comparators and stonecutters can be made from any stone, so you no longer have to smelt cobblestone for them.
+- Harnesses for happy ghasts can be made with any glass, stained and tinted included (26.x).
+
 ## 2.0.1
 
 **Changed**

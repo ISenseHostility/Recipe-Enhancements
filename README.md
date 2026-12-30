@@ -30,8 +30,8 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 
 <img src="branding/showcase.gif" alt="Six recipes: a furnace from any stone, bottles from any glass, six stairs from six planks, a saddle, horse armor and a bell" width="100%">
 
-- **🪨 Any stone will do:** granite, deepslate, tuff, basalt and friends are just as good as cobblestone for furnaces, stone tools, pistons, dispensers and more. Mix them however you like.
-- **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals take stained and tinted glass, too.
+- **🪨 Any stone will do:** granite, deepslate, tuff, basalt and friends are just as good as cobblestone for furnaces, stone tools, pistons, repeaters and more. Mix them however you like.
+- **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals (and harnesses on 26.x) take stained and tinted glass, too.
 - **🪜 Fair stairs and wood:** six planks make six stairs instead of four, and four logs make four wood instead of three. You can turn wood back into logs as well.
 - **🐴 Gear for your horse:** craft saddles and leather, iron, golden and diamond horse armor (and copper on 26.x) instead of hoping for chest loot.
 - **📦 Unpack your blocks:** take glowstone, quartz, melons, clay, wool, honeycomb, magma, nether wart, ice, snow, coral and mushroom blocks apart again.
@@ -43,15 +43,16 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
-The mod has 139 recipes on 1.20.1 and 1.21.1 and around 150 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
+The mod has 142 recipes on 1.20.1 and 1.21.1 and around 170 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
 
 ### 🔧 Improved vanilla recipes
 
 | Recipe | What changes |
 | --- | --- |
 | Furnace, brewing stand, dispenser, dropper, observer, piston, lever | Any stone instead of just cobblestone |
+| Repeater, comparator, stonecutter | Any stone instead of just smelted stone |
 | Stone sword, pickaxe, axe, shovel and hoe (and spear on 26.x) | Any stone |
-| Glass bottle, beacon, daylight detector, end crystal | Any glass, stained and tinted included |
+| Glass bottle, beacon, daylight detector, end crystal (and harnesses on 26.x) | Any glass, stained and tinted included |
 | Wooden stairs (every wood) | 6 stairs instead of 4 |
 | Wood, hyphae and their stripped versions (every wood) | 4 instead of 3 |
 | White tulip | White dye instead of light gray dye |
