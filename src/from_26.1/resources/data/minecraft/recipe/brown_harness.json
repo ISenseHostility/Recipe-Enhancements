@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "harness",
+  "pattern": [
+    "LLL",
+    "G#G"
+  ],
+  "key": {
+    "#": "minecraft:brown_wool",
+    "G": "#recipe_enhancements:glass",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "minecraft:brown_harness"
+  }
+}
