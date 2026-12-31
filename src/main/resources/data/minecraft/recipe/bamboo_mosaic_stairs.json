@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:bamboo_mosaic"
+  },
+  "result": {
+    "id": "minecraft:bamboo_mosaic_stairs",
+    "count": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "woolen_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:yellow_wool"
+  },
+  "result": {
+    "id": "minecraft:yellow_wool_stairs",
+    "count": 6
+  }
+}

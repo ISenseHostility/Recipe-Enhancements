@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:snow_bricks"
+  },
+  "result": {
+    "id": "minecraft:snow_brick_stairs",
+    "count": 6
+  }
+}
