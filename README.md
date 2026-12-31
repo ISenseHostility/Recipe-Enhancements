@@ -32,7 +32,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 
 - **🪨 Any stone will do:** granite, deepslate, tuff, basalt and friends are just as good as cobblestone for furnaces, stone tools, pistons, repeaters and more. Mix them however you like.
 - **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals (and harnesses on 26.x) take stained and tinted glass, too.
-- **🪜 Fair stairs and wood:** six planks make six stairs instead of four, and four logs make four wood instead of three. You can turn wood back into logs as well.
+- **🪜 Fair stairs and wood:** six planks make six stairs instead of four (wool and snow bricks, too, on newer versions), and four logs make four wood instead of three. You can turn wood back into logs as well.
 - **🐴 Gear for your horse:** craft saddles and leather, iron, golden and diamond horse armor (and copper on 26.x) instead of hoping for chest loot.
 - **📦 Unpack your blocks:** take glowstone, quartz, melons, clay, wool, honeycomb, magma, nether wart, ice, snow, coral and mushroom blocks apart again.
 - **🎨 More ways to dye:** darken a dye with black dye, smelt kelp into green dye and sweet berries into red dye, and get white dye from a white tulip.
@@ -43,7 +43,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
-The mod has 142 recipes on 1.20.1 and 1.21.1 and around 170 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
+The mod has 143 recipes on 1.20.1 and 1.21.1 and between 167 and 189 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
 
 ### 🔧 Improved vanilla recipes
 
@@ -53,7 +53,8 @@ The mod has 142 recipes on 1.20.1 and 1.21.1 and around 170 on 26.x. A recipe vi
 | Repeater, comparator, stonecutter | Any stone instead of just smelted stone |
 | Stone sword, pickaxe, axe, shovel and hoe (and spear on 26.x) | Any stone |
 | Glass bottle, beacon, daylight detector, end crystal (and harnesses on 26.x) | Any glass, stained and tinted included |
-| Wooden stairs (every wood) | 6 stairs instead of 4 |
+| Wooden stairs (every wood, and bamboo mosaic) | 6 stairs instead of 4 |
+| Wool stairs (26.3 and up) and snow brick stairs (26.4 and up) | 6 stairs instead of 4 |
 | Wood, hyphae and their stripped versions (every wood) | 4 instead of 3 |
 | White tulip | White dye instead of light gray dye |
 | Kelp in a furnace | Green dye instead of dried kelp. Smokers and campfires still dry it. |
@@ -176,7 +177,7 @@ The mod is made of data files only, so there's no code in it. The recipes and ta
 | Path | What's in it |
 | --- | --- |
 | [`src/main/`](src/main) | The recipes and tags that every version gets |
-| [`src/from_26.1/`](src), [`src/from_26.3/`](src) | Recipes for items that only exist from that version on |
+| [`src/from_26.1/`](src), [`src/from_26.3/`](src), [`src/from_26.4/`](src) | Recipes for items that only exist from that version on |
 | [`versions/`](versions) | One folder per Minecraft target: version ranges, loaders and pack format |
 | [`loaders/`](loaders) | The metadata file of each loader |
 | [`buildSrc/`](buildSrc) | The task that converts the recipes for older versions |

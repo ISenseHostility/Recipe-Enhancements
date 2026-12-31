@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.3
+
+**Changed**
+
+- Six wool of one color make six wool stairs instead of four (26.3 and up).
+- Six snow bricks make six snow brick stairs instead of four (26.4 and up).
+
+**Fixed**
+
+- Bamboo mosaic stairs still came in fours. Six bamboo mosaic now make six stairs, just like every other wood.
+
 ## 2.0.2
 
 **Changed**
