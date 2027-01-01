@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:resin_bricks"
+  },
+  "result": {
+    "id": "minecraft:resin_brick",
+    "count": 4
+  }
+}

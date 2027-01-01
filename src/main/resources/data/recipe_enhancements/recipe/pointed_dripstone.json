@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:dripstone_block"
+  },
+  "result": {
+    "id": "minecraft:pointed_dripstone",
+    "count": 4
+  }
+}

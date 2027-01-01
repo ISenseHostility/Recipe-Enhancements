@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:nether_bricks"
+  },
+  "result": {
+    "id": "minecraft:nether_brick",
+    "count": 4
+  }
+}

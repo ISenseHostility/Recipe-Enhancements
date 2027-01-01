@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": "minecraft:sulfur"
+  },
+  "result": {
+    "id": "minecraft:sulfur_spike",
+    "count": 4
+  }
+}
