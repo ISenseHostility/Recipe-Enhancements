@@ -34,7 +34,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 - **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals (and harnesses on 26.x) take stained and tinted glass, too.
 - **🪜 Fair stairs and wood:** six planks make six stairs instead of four (wool and snow bricks, too, on newer versions), and four logs make four wood instead of three. You can turn wood back into logs as well.
 - **🐴 Gear for your horse:** craft saddles and leather, iron, golden and diamond horse armor (and copper on 26.x) instead of hoping for chest loot.
-- **📦 Unpack your blocks:** take glowstone, quartz, melons, clay, wool, honeycomb, magma, nether wart, ice, snow, coral and mushroom blocks apart again.
+- **📦 Unpack your blocks:** take glowstone, quartz, amethyst, prismarine, bricks, sandstone, dripstone, melons, clay, wool, honeycomb, magma, nether wart, ice, snow, coral and mushroom blocks apart again.
 - **🎨 More ways to dye:** darken a dye with black dye, smelt kelp into green dye and sweet berries into red dye, and get white dye from a white tulip.
 - **🔔 The hard-to-get things:** bells, cobwebs, vines, lily pads, grass blocks, wither roses and even a player head.
 - **🔥 Smarter smelting:** rotten flesh turns into leather, and diorite into quartz.
@@ -43,7 +43,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
-The mod has 143 recipes on 1.20.1 and 1.21.1 and between 167 and 189 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
+The mod has 151 recipes on 1.20.1 and 1.21.1 and between 176 and 199 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
 
 ### 🔧 Improved vanilla recipes
 
@@ -93,6 +93,11 @@ The mod has 143 recipes on 1.20.1 and 1.21.1 and between 167 and 189 on 26.x. A 
 | 4 string | Any wool |
 | 4 quartz | A block of quartz or smooth quartz |
 | 4 glowstone dust, clay balls, honeycomb, snowballs or magma cream | Their block |
+| 4 amethyst shards or pointed dripstone | A block of amethyst / a dripstone block |
+| 4 bricks or nether bricks (resin bricks on 26.x) | Their block |
+| 4 sand or red sand | Sandstone / red sandstone |
+| 4 prismarine shards / 9 prismarine shards | Prismarine / prismarine bricks |
+| 4 sulfur spikes (26.2 and up) | Sulfur |
 | 9 melon slices or nether wart | A melon or nether wart block |
 | 9 packed ice / 9 ice | Blue ice / packed ice |
 | 4 logs | 4 wood (stripped, too) |
@@ -177,7 +182,7 @@ The mod is made of data files only, so there's no code in it. The recipes and ta
 | Path | What's in it |
 | --- | --- |
 | [`src/main/`](src/main) | The recipes and tags that every version gets |
-| [`src/from_26.1/`](src), [`src/from_26.3/`](src), [`src/from_26.4/`](src) | Recipes for items that only exist from that version on |
+| [`src/from_26.1/`](src), [`src/from_26.2/`](src), [`src/from_26.3/`](src), [`src/from_26.4/`](src) | Recipes for items that only exist from that version on |
 | [`versions/`](versions) | One folder per Minecraft target: version ranges, loaders and pack format |
 | [`loaders/`](loaders) | The metadata file of each loader |
 | [`buildSrc/`](buildSrc) | The task that converts the recipes for older versions |

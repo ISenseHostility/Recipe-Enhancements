@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.4
+
+**New**
+
+More blocks can be taken apart again, and you get back exactly what it takes to craft them:
+
+- A block of amethyst gives 4 amethyst shards.
+- A dripstone block gives 4 pointed dripstone.
+- Sandstone gives 4 sand, and red sandstone gives 4 red sand.
+- A bricks block gives 4 bricks, and a nether bricks block gives 4 nether bricks.
+- Prismarine gives 4 prismarine shards, and prismarine bricks give 9.
+- A resin bricks block gives 4 resin bricks (26.x).
+- Sulfur gives 4 sulfur spikes (26.2 and up).
+
 ## 2.0.3
 
 **Changed**
