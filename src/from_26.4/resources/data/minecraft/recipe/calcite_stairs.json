@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:calcite"
+  },
+  "result": {
+    "id": "minecraft:calcite_stairs",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:polished_sulfur"
+  },
+  "result": {
+    "id": "minecraft:polished_sulfur_stairs",
+    "count": 6
+  }
+}

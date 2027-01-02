@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "concrete_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:blue_concrete"
+  },
+  "result": {
+    "id": "minecraft:blue_concrete_stairs",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:cinnabar"
+  },
+  "result": {
+    "id": "minecraft:cinnabar_stairs",
+    "count": 6
+  }
+}
