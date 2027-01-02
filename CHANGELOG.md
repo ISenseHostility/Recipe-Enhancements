@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.5
+
+**Changed**
+
+Every kind of stairs now comes in sixes. Six blocks already made six wooden stairs, and now they make six of all the others, too, instead of four. That's as many as a stonecutter gives you.
+
+- Stone, cobblestone, granite, diorite, andesite, deepslate, blackstone, sandstone, brick, mud brick, nether brick, prismarine, quartz, purpur, end stone brick and cut copper stairs, along with their polished, smooth, mossy, brick, tile, weathered and waxed versions.
+- Tuff stairs (1.21.1 and 26.x).
+- Resin brick stairs (26.x).
+- Cinnabar and sulfur stairs (26.2 and up).
+- Concrete stairs in every color (26.3 and up).
+- Calcite and packed ice brick stairs (26.4 and up).
+
 ## 2.0.4
 
 **New**

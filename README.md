@@ -21,7 +21,7 @@
 <a name="about"></a>
 <img src="branding/headers/about.gif" alt="About" width="100%">
 
-**Recipe Enhancements** makes Minecraft's recipes a little better. It adds the ones that should have been there all along and fixes a few that never made much sense: a furnace can be built from **any stone**, a bottle from **any glass**, six planks make **six stairs**, and saddles, bells and horse armor finally have a recipe.
+**Recipe Enhancements** makes Minecraft's recipes a little better. It adds the ones that should have been there all along and fixes a few that never made much sense: a furnace can be built from **any stone**, a bottle from **any glass**, six blocks make **six stairs**, and saddles, bells and horse armor finally have a recipe.
 
 There are no new items or blocks, and nothing to configure. It still feels like vanilla, just with fewer moments of "why can't I craft that?"
 
@@ -32,7 +32,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 
 - **🪨 Any stone will do:** granite, deepslate, tuff, basalt and friends are just as good as cobblestone for furnaces, stone tools, pistons, repeaters and more. Mix them however you like.
 - **🪟 Any glass, any color:** bottles, beacons, daylight detectors and end crystals (and harnesses on 26.x) take stained and tinted glass, too.
-- **🪜 Fair stairs and wood:** six planks make six stairs instead of four (wool and snow bricks, too, on newer versions), and four logs make four wood instead of three. You can turn wood back into logs as well.
+- **🪜 Fair stairs and wood:** six blocks make six stairs instead of four, whether they're wood, stone, bricks or copper, and four logs make four wood instead of three. You can turn wood back into logs as well.
 - **🐴 Gear for your horse:** craft saddles and leather, iron, golden and diamond horse armor (and copper on 26.x) instead of hoping for chest loot.
 - **📦 Unpack your blocks:** take glowstone, quartz, amethyst, prismarine, bricks, sandstone, dripstone, melons, clay, wool, honeycomb, magma, nether wart, ice, snow, coral and mushroom blocks apart again.
 - **🎨 More ways to dye:** darken a dye with black dye, smelt kelp into green dye and sweet berries into red dye, and get white dye from a white tulip.
@@ -43,7 +43,7 @@ There are no new items or blocks, and nothing to configure. It still feels like 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
-The mod has 151 recipes on 1.20.1 and 1.21.1 and between 176 and 199 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
+The mod has 192 recipes on 1.20.1, 195 on 1.21.1 and between 221 and 270 on 26.x. A recipe viewer like [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) shows all of them in the game.
 
 ### 🔧 Improved vanilla recipes
 
@@ -53,8 +53,7 @@ The mod has 151 recipes on 1.20.1 and 1.21.1 and between 176 and 199 on 26.x. A 
 | Repeater, comparator, stonecutter | Any stone instead of just smelted stone |
 | Stone sword, pickaxe, axe, shovel and hoe (and spear on 26.x) | Any stone |
 | Glass bottle, beacon, daylight detector, end crystal (and harnesses on 26.x) | Any glass, stained and tinted included |
-| Wooden stairs (every wood, and bamboo mosaic) | 6 stairs instead of 4 |
-| Wool stairs (26.3 and up) and snow brick stairs (26.4 and up) | 6 stairs instead of 4 |
+| All stairs (wood, stone, bricks, sandstone, quartz, copper and every other kind) | 6 stairs instead of 4 |
 | Wood, hyphae and their stripped versions (every wood) | 4 instead of 3 |
 | White tulip | White dye instead of light gray dye |
 | Kelp in a furnace | Green dye instead of dried kelp. Smokers and campfires still dry it. |
@@ -182,7 +181,7 @@ The mod is made of data files only, so there's no code in it. The recipes and ta
 | Path | What's in it |
 | --- | --- |
 | [`src/main/`](src/main) | The recipes and tags that every version gets |
-| [`src/from_26.1/`](src), [`src/from_26.2/`](src), [`src/from_26.3/`](src), [`src/from_26.4/`](src) | Recipes for items that only exist from that version on |
+| [`src/from_1.21.1/`](src), [`src/from_26.1/`](src), [`src/from_26.2/`](src), [`src/from_26.3/`](src), [`src/from_26.4/`](src) | Recipes for items that only exist from that version on |
 | [`versions/`](versions) | One folder per Minecraft target: version ranges, loaders and pack format |
 | [`loaders/`](loaders) | The metadata file of each loader |
 | [`buildSrc/`](buildSrc) | The task that converts the recipes for older versions |
